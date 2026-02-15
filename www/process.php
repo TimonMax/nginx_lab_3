@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-// Получение post-поля
+// получение post-поля
 function post($name) {
     return isset($_POST[$name]) ? trim($_POST[$name]) : '';
 }
@@ -39,3 +39,32 @@ if (!empty($errors)) {
     header('Location: index.php');
     exit();
 }
+
+// последняя заявка
+$_SESSION['form_data'] = [
+    'name' => $name,
+    'model' => $model,
+    'email' => $email_sanitized,
+    'service' => $service,
+    'warranty' => $warranty,
+    'term' => $term,
+    'time' => date('Y-m-d H:i:s')
+];
+
+
+function safe_field($s) {
+    return str_replace(";", ",", $s);
+}
+$line = safe_field($name) . ";" . safe_field($model) . ";" . safe_field($email) . ";" . safe_field($service) . ";" . safe_field($warranty) . ";" . safe_field($term) . ";" . date('Y-m-d H:i:s') . "\n";
+
+// Записываем в файл data.txt (в папке www)
+$file = __DIR__ . '/data.txt';
+
+// Попытка записать с блокировкой
+file_put_contents($file, $line, FILE_APPEND | LOCK_EX);
+
+$_SESSION['success'] = 'Данные успешно сохранены';
+
+// Редирект на главную
+header('Location: index.php');
+exit();
