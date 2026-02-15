@@ -10,9 +10,10 @@
   </style>
 </head>
 <body>
-  <form id="myForm" method="post" novalidate>
+  <form id="myForm" action="process.php" method="POST" novalidate>
     <input type="text" name="name" placeholder="Имя" required />
     <input type="text" name="model" placeholder="Модель (марка/модель)" required />
+    <input type="email" name="email" placeholder="Email (необязательно)" />
 
     <select name="service">
       <option value="diagnostics">Диагностика</option>
@@ -35,28 +36,23 @@
   </form>
 
   <script>
-    document.getElementById('myForm').addEventListener('submit', function(e){
-      e.preventDefault();
+    document.getElementById('myForm').addEventListener('submit', function(){
       const name = this.name.value.trim();
       const model = this.model.value.trim();
+      const email = this.email.value.trim();
       const service = this.service.value;
       const warranty = this.warranty.checked ? 'Да' : 'Нет';
       const term = (this.term && this.term.value) ? this.term.value : '';
-
-      if (!name || !model) {
-        alert('Пожалуйста, заполните имя и модель.');
-        return;
-      }
 
       alert(
         'Заявка\n' +
         'Имя: ' + name + '\n' +
         'Модель: ' + model + '\n' +
+        'Email: ' + (email || '—') + '\n' +
         'Услуга: ' + service + '\n' +
         'Гарантия: ' + warranty + '\n' +
         'Срок: ' + term
       );
-
     });
   </script>
 </body>
